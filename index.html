@@ -1,0 +1,34 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>regelbench-de — Pilot v0.1</title>
+<style>
+:root{--ink:#111;--dim:#6b6b6b;--rule:#111;--soft:#e5e5e0;--bg:#fff;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--serif:"Iowan Old Style",Palatino,Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink)}body{font:13px/1.5 var(--mono);max-width:880px;margin:0 auto;padding:24px 18px}
+a{color:inherit}
+h1{font:700 28px/1 var(--serif);letter-spacing:-.02em;margin:0}
+h1 em{font-weight:400;font-style:italic}
+.sub{color:var(--dim);margin:6px 0 14px}
+table{width:100%;border-collapse:collapse;margin:10px 0 18px}th{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:right;border-bottom:1px solid var(--rule);padding:4px 0}th.l,td.l{text-align:left}td{padding:4px 0;border-bottom:1px solid var(--soft);text-align:right;font-variant-numeric:tabular-nums}td:first-child{text-align:left;font-weight:600}hr{border:0;border-top:1px solid var(--rule);margin:18px 0}
+.badge{display:inline-block;border:1px solid var(--rule);padding:2px 6px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.note{font:11px/1.5 var(--serif);color:#2b2b2b;border-left:2px solid var(--ink);padding:6px 10px;background:#fafaf7;margin:10px 0}
+</style>
+<h1>regelbench-de <em>v0.1 Pilot</em> <span class="badge">60 Items · Wilson 95%</span></h1>
+<p class="sub">Belegbare deutsche Rechtschreibung/Grammatik — amtliches Regelwerk 2024 + Referenzgrammatik. Zufall 50%. Mehrheitsentscheid über 3 Prompt-Varianten. <a href="https://github.com/tabtii/regelbench-de">Repo (kommt)</a></p>
+<h3>Gesamt (neueste Läufe auf diesem Host)</h3>
+<table><tr><th class="l">Modell</th><th>korrekt</th><th>Accuracy</th><th>lesbar</th><th>auf lesbar</th></tr>
+<tr><td class="l">mistral-large-4</td><td>59/60</td><td>98.3% [91.1,99.7]</td><td>60/60</td><td>98.3%</td></tr>
+<tr><td class="l">gemma4:e4b / ministral-3:8b</td><td>57/60</td><td>95.0% [86.3,98.3]</td><td>60/60</td><td>95.0%</td></tr>
+<tr><td class="l"><b>hy-mt3-7b</b></td><td>55/60</td><td>91.7% [81.9,96.4]</td><td>60/60</td><td>91.7%</td></tr>
+<tr><td class="l">inkling2-coach:latest (512)</td><td>44/60</td><td>73.3% [61.0,82.9]</td><td>52/60</td><td>84.6%</td></tr>
+<tr><td class="l">llama3.1:8b</td><td>45/60</td><td>75.0% [62.8,84.2]</td><td>60/60</td><td>75.0%</td></tr>
+<tr><td class="l">qwen3:4b</td><td>0/60</td><td>0.0% [0.0,6.0]</td><td>2/60</td><td>0.0%</td></tr>
+</table>
+<div class="note">Diskriminatoren: Getrennt/Zusammen + Groß/Klein. Inkling bricht dort (3/10 + 6/10), hy-mt3 hält 8/10 + 7/10. Thinking frisst 63/187 Antworten ins Leere — ohne 512-Budget nicht messbar.</div>
+<h3>Kategorien (Mehrheit)</h3>
+<table><tr><th class="l">Modell</th><th>getrennt</th><th>gross</th><th>kasus</th><th>komma</th><th>kongr.</th><th>minpaar</th></tr>
+<tr><td class="l">hy-mt3-7b</td><td>8/10</td><td>7/10</td><td>10/10</td><td>10/10</td><td>10/10</td><td>10/10</td></tr>
+<tr><td class="l">inkling2-coach</td><td>3/10</td><td>6/10</td><td>10/10</td><td>7/10</td><td>8/10</td><td>10/10</td></tr>
+</table>
+<hr>
+<p class="sub">Quelle: <code>items/regelbench-de-v0.1.jsonl</code> + <code>results/*.jsonl</code> · Wilson CI, McNemar, Bootstrap im <code>score.py</code>. Orthografie §§ 33–39, 46–52, 55–62, 74–79 belegt; Grammatik Konsens. Pilot n=60 → breite CIs.</p>
+<p><a href="./report.md">report.md</a> · <a href="./report-hy-mt3-7b.md">hy-mt3</a> · <a href="./report-inkling2-coach.md">inkling2-coach</a></p>
+</html>
